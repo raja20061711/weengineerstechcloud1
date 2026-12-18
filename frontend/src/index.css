@@ -1,0 +1,661 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── WeEngineersTech Official Brand Identity (Metallic Cyber Gold & Deep Obsidian) ── */
+    --bg-main:       #07080C;
+    --bg-subtle:     #0B0E17;
+    --bg-surface:    #101522;
+    --bg-card:       rgba(15, 20, 32, 0.85);
+    --border-subtle: rgba(212, 151, 44, 0.12);
+    --border-vibrant:rgba(212, 151, 44, 0.3);
+
+    --primary-gold:       #D4972C;
+    --primary-gold-light: #E6C875;
+    --primary-gold-dark:  #B87319;
+    --primary-amber:      #C98B27;
+
+    --tx-primary:    #FFFFFF;
+    --tx-secondary:  #CBD5E1;
+    --tx-muted:      #94A3B8;
+
+    color-scheme: dark;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+    background-color: #07080C;
+  }
+
+  body {
+    background: #07080C;
+    color: #F8FAFC;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: #FFFFFF;
+    letter-spacing: -0.025em;
+  }
+
+  /* ── Standardized Typography Scale ── */
+  h1 {
+    font-size: clamp(1.6rem, 3vw, 2.35rem);
+    line-height: 1.18;
+    font-weight: 800;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    line-height: 1.25;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #94A3B8;
+  }
+
+  a { color: inherit; }
+
+  select, option, optgroup, input, textarea {
+    color-scheme: dark !important;
+  }
+
+  select {
+    color-scheme: dark !important;
+    background-color: #0E1322 !important;
+    color: #F8FAFC !important;
+  }
+
+  select option, optgroup {
+    background-color: #0B0F1D !important;
+    color: #F8FAFC !important;
+    padding: 8px 12px;
+  }
+
+  select option:hover,
+  select option:focus,
+  select option:active,
+  select option:checked {
+    background: #182238 !important;
+    background-color: #182238 !important;
+    color: #E6C875 !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D4972C;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+/* ── Metallic Cyber Gold Gradients matching Official Logo (Muted, Elegant) ── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F5E6BE 0%, #E6C875 35%, #D4972C 75%, #B87319 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-tech {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 60%, #E6C875 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-silver {
+  background: linear-gradient(180deg, #FFFFFF 30%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Typography Badges ── */
+.lbl-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #D4972C;
+}
+
+.lbl-tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #E6C875;
+}
+
+/* ── Cyber Gold Luxury Glass Card ── */
+.card-luxury {
+  background: rgba(15, 20, 32, 0.85);
+  border: 1px solid rgba(212, 151, 44, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-luxury:hover {
+  border-color: rgba(212, 151, 44, 0.38);
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 151, 44, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ── Liquid Glass Card ── */
+.liquid-glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 151, 44, 0.18);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 15px 35px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* ── Glowing Buttons (Balanced Champagne Gold) ── */
+.btn-gold-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #07080C;
+  background: linear-gradient(135deg, #E6C875 0%, #D4972C 60%, #B87319 100%);
+  box-shadow: 0 4px 15px rgba(212, 151, 44, 0.22);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.btn-gold-solid:hover {
+  background: linear-gradient(135deg, #F0D69E 0%, #E6C875 50%, #D4972C 100%);
+  box-shadow: 0 6px 20px rgba(212, 151, 44, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-gold-solid:active {
+  transform: scale(0.98);
+}
+
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #E6C875;
+  background: rgba(212, 151, 44, 0.04);
+  border: 1px solid rgba(212, 151, 44, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.btn-gold-outline:hover {
+  border-color: #D4972C;
+  color: #FFFFFF;
+  background: rgba(212, 151, 44, 0.12);
+  box-shadow: 0 0 16px rgba(212, 151, 44, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-gold-outline:active {
+  transform: scale(0.98);
+}
+
+/* ── Ambient Backgrounds ── */
+.bg-cosmic-grid {
+  background-color: #070709;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.1) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(79, 70, 229, 0.05) 0px, transparent 60%);
+}
+
+.bg-cyber-card {
+  background: rgba(14, 17, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bg-cyber-card:hover {
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 10px 40px -10px rgba(79, 70, 229, 0.18), inset 0 0 20px rgba(99, 102, 241, 0.04);
+}
+
+/* ── Backward Compatible Button Aliases & Unified Dark Dashboard ── */
+.btn-primary-gradient {
+  @apply btn-gold-solid;
+}
+
+.btn-primary {
+  @apply btn-gold-solid;
+}
+
+.btn-secondary {
+  @apply btn-gold-outline;
+}
+
+.btn-glass-outline {
+  @apply btn-gold-outline;
+}
+
+.btn-gold-action {
+  @apply btn-gold-solid;
+}
+
+.card-pro {
+  @apply card-luxury;
+}
+
+.card-pro-gold {
+  @apply card-luxury;
+}
+
+.card-light {
+  background: rgba(14, 18, 30, 0.95);
+  border: 1px solid rgba(229, 169, 60, 0.22);
+  border-radius: 1.25rem;
+  color: #FFFFFF;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-light:hover {
+  border-color: rgba(229, 169, 60, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 20px rgba(229, 169, 60, 0.15);
+}
+
+.badge-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #000000;
+  background: linear-gradient(135deg, #FFD680 0%, #E5A93C 100%);
+  box-shadow: 0 0 10px rgba(229, 169, 60, 0.3);
+}
+
+.badge-gold {
+  @apply badge-primary;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(7, 9, 15, 0.95);
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  transition: all 0.25s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #E5A93C;
+  background: rgba(14, 18, 30, 0.98);
+  box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.25), 0 0 15px rgba(229, 169, 60, 0.15);
+}
+
+/* ── Inputs ── */
+.input-cosmic {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #090C14;
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.input-cosmic:focus {
+  outline: none;
+  border-color: #E5A93C;
+  box-shadow: 0 0 0 2px rgba(229, 169, 60, 0.25);
+}
+
+.input-dark {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(14, 17, 26, 0.95);
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.input-dark:focus {
+  outline: none;
+  border-color: #E5A93C;
+  background: rgba(20, 24, 38, 0.98);
+  box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.2), 0 0 15px rgba(229, 169, 60, 0.15);
+}
+
+.input-dark::placeholder {
+  color: #64748B;
+}
+
+/* ── Liquid Glass System (from Specification) ── */
+.liquid-glass {
+  position: relative;
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 20px 45px -10px rgba(0, 0, 0, 0.85);
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.03) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Button Aliases & Unified Radiant Gold ── */
+.btn-emerald-solid {
+  @apply btn-gold-solid;
+}
+
+/* ── Infinite Marquee System (Left & Right Running Tickers) ── */
+@keyframes marqueeLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 32s linear infinite;
+}
+
+.animate-marquee-left-fast {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 24s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee-left,
+.marquee-pause:hover .animate-marquee-right,
+.marquee-pause:hover .animate-marquee-left-fast {
+  animation-play-state: paused;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B1E29;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E5A93C;
+}
+
+/* ── 3D Layer Elevation & Interactive Dragging Styles ── */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.layer-card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+
+.layer-card-3d:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-2deg) scale(1.02);
+  box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.9), 0 0 30px rgba(94, 210, 156, 0.25);
+  border-color: rgba(94, 210, 156, 0.6);
+}
+
+.layer-card-gold {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+
+.layer-card-gold:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-2deg) scale(1.02);
+  box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.9), 0 0 35px rgba(229, 169, 60, 0.35);
+  border-color: rgba(247, 198, 107, 0.7);
+}
+
+.layer-content-1 {
+  transform: translateZ(20px);
+  transition: transform 0.4s ease;
+}
+
+.layer-content-2 {
+  transform: translateZ(35px);
+  transition: transform 0.4s ease;
+}
+
+.layer-badge-3d {
+  transform: translateZ(45px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.layer-card-3d:hover .layer-badge-3d,
+.layer-card-gold:hover .layer-badge-3d {
+  transform: translateZ(55px) scale(1.12);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SMOOTH SCROLL REVEAL & BLUR-FADE ENGINE
+   Smooth luxury blur + fade transitions as elements enter viewport
+══════════════════════════════════════════════════════════════ */
+@keyframes blurRevealIn {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(10px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-blur-in {
+  animation: blurRevealIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(24px) scale(0.985);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1 !important;
+  filter: blur(0px) !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Stagger variants */
+.reveal-stagger-1 { transition-delay: 0.08s; }
+.reveal-stagger-2 { transition-delay: 0.16s; }
+.reveal-stagger-3 { transition-delay: 0.24s; }
+.reveal-stagger-4 { transition-delay: 0.32s; }
+.reveal-stagger-5 { transition-delay: 0.40s; }
+.reveal-stagger-6 { transition-delay: 0.48s; }
+
+/* Scale-in fade variant */
+.reveal-scale-fade {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(0.96) translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
+}
+
+.reveal-scale-fade.is-revealed {
+  opacity: 1 !important;
+  filter: blur(0px) !important;
+  transform: scale(1) translateY(0) !important;
+}
+
+/* Accessibility: respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blur-in {
+    animation: none !important;
+  }
+  .reveal-on-scroll,
+  .reveal-scale-fade {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3D DEPTH SYSTEM
+   Reusable perspective tilt + layered shadow utilities.
+   Apply `tilt-3d` to a card; the inner content can use `tilt-3d-lift`.
+══════════════════════════════════════════════════════════════ */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.4s ease;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  will-change: transform;
+}
+
+.tilt-3d:hover {
+  transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
+  box-shadow: 0 32px 60px -14px rgba(0, 0, 0, 0.9), 0 0 28px rgba(212, 151, 44, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-color: rgba(212, 151, 44, 0.45);
+}
+
+.tilt-3d-lift {
+  transform: translateZ(24px);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tilt-3d:hover .tilt-3d-lift {
+  transform: translateZ(40px);
+}
+
+/* Floating gold plinth beneath hero/feature visuals */
+.depth-float {
+  animation: depthFloat 7s ease-in-out infinite;
+}
+
+@keyframes depthFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-float { animation: none; }
+  .tilt-3d, .tilt-3d-lift { transition: none; }
+  .tilt-3d:hover { transform: translateY(-4px); }
+}
+
+/* ── Universal Form Elements & Select Dropdown Dark Mode Overrides ── */
+select,
+select:focus,
+select:active,
+select option,
+select optgroup {
+  color-scheme: dark !important;
+  background-color: #0B0F1D !important;
+  color: #F8FAFC !important;
+}
+
+select option {
+  background-color: #0B0F1D !important;
+  color: #F8FAFC !important;
+  padding: 8px 12px;
+}
+
+select option:checked,
+select option:hover,
+select option:focus {
+  background-color: #1A233A !important;
+  color: #E6C875 !important;
+}
+
+
